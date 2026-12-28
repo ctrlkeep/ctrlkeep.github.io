@@ -389,6 +389,20 @@
     display: block;
     overflow: visible;
   }
+  /* CtrlKeep itself looks like its icon, which is the dark key everywhere. */
+  .own {
+    --key-edge: #2b333b;
+    --key-face: #13181d;
+    --key-glyph: #bde6ff;
+    --key-glow: #bde6ff;
+    --key-dip-shade: #00000073;
+    --key-dip-catch: #ffffff17;
+    --key-dip-catch-hover: #ffffff27;
+    --key-dip-inner: #00000099;
+    --key-dip-rim: #ffffff2e;
+    --key-edge-shine: #ffffff1a;
+    --lift: #00000000;
+  }
   .key .inner {
     filter: blur(0.4px);
   }
@@ -937,6 +951,54 @@ section > .intro {
   margin-top: 36px;
 }
 
+/* What to know before downloading. */
+.trust {
+  max-width: 860px;
+  padding: 20px 24px;
+  margin-top: 36px;
+  background: var(--warn-soft);
+  border-radius: 16px;
+}
+.trust p {
+  margin-top: 6px;
+}
+.systems h3 .chip {
+  display: inline-block;
+}
+.under {
+  max-width: 860px;
+  margin-top: 14px;
+}
+#open .every {
+  margin: 56px 0 8px;
+}
+#open h2 + .every {
+  margin-top: 36px;
+}
+#open .steps {
+  margin-block: 24px;
+}
+/* One or the other, not one after the other. */
+.steps.either li::before {
+  content: none;
+}
+.steps.either {
+  grid-template-columns: 1fr 1fr;
+}
+code {
+  padding: 1px 6px;
+  font-size: 0.92em;
+  background: var(--surface);
+  border-radius: 6px;
+}
+.terms {
+  display: grid;
+  gap: 12px;
+  max-width: 720px;
+  margin-top: 24px;
+  color: var(--text-secondary);
+}
+
 footer {
   display: flex;
   flex-wrap: wrap;
@@ -1156,6 +1218,17 @@ footer .credit a {
     gap: 14px;
     padding: 16px;
   }
+  .systems li.ready {
+    flex-wrap: wrap;
+  }
+  .systems li.ready .words {
+    flex-basis: 70%;
+  }
+  .systems li.ready:has(.button) .end.end {
+    justify-content: start;
+    width: 100%;
+    padding-left: 58px;
+  }
   .systems .words {
     display: block;
   }
@@ -1177,6 +1250,10 @@ footer .credit a {
   .steps li {
     grid-template-columns: 36px 1fr;
     gap: 16px;
+  }
+  .steps.either,
+  .steps.either li {
+    grid-template-columns: 1fr;
   }
   .questions {
     grid-template-columns: 1fr;
