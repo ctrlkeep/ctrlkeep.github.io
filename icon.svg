@@ -1,36 +1,77 @@
-<!-- The CtrlKeep key, as on the Brand page of apps.pen. After a change, from apps/base:
-     pnpm tauri icon src-tauri/icons/icon.svg -o /tmp/icons, then copy the five files listed in tauri.conf.json. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <defs>
-    <clipPath id="face"><rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" /></clipPath>
-    <linearGradient id="edge" x2="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 100 824 824"><style>.dark{display:none}@media (prefers-color-scheme:dark){.light{display:none}.dark{display:inline}}</style><g class="light"><defs>
+    <clipPath id="light-face"><rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" /></clipPath>
+    <linearGradient id="light-edge" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".28" />
+      <stop offset=".5" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="light-shade" x2="0" y2="1">
+      <stop stop-opacity=".24" />
+      <stop offset=".5" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="light-catch" cy=".9" r=".55">
+      <stop stop-color="#fff" stop-opacity=".3" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="light-inner" x2="0" y2="1">
+      <stop stop-opacity=".34" />
+      <stop offset=".4" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="light-rim" x2="0" y2="1">
+      <stop offset=".72" stop-color="#fff" stop-opacity="0" />
+      <stop offset="1" stop-color="#fff" stop-opacity=".55" />
+    </linearGradient>
+    <filter id="light-soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".4" /></filter>
+    <filter id="light-lift" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".35" /></filter>
+    <g id="light-symbol">
+      <path
+        transform="translate(7.56 6.1208) scale(1.916667)"
+        d="M3.36 .269l3.091 3.091-.941 .941-2.15-2.151-2.15 2.151-.941-.941z" />
+      <circle cx="14" cy="18.0992" r="1.82" />
+    </g>
+  </defs>
+  <g transform="translate(100 100) scale(29.428571)">
+    <rect width="28" height="28" rx="6.72" fill="#496780" />
+    <rect width="28" height="28" rx="6.72" fill="url(#light-edge)" />
+    <g clip-path="url(#light-face)">
+      <rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" fill="#6b98bc" />
+      <rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" fill="url(#light-shade)" />
+      <rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" fill="url(#light-catch)" />
+      <rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" fill="none" stroke="url(#light-inner)" stroke-width="1.7" filter="url(#light-soft)" />
+      <rect x="2.14" y="1.58" width="23.72" height="22.88" rx="5.14" fill="none" stroke="url(#light-rim)" stroke-width=".36" />
+      <use href="#light-symbol" y=".35" fill="#000" opacity=".35" filter="url(#light-lift)" />
+      <use href="#light-symbol" fill="#fff" />
+    </g>
+  </g>
+</g><g class="dark"><defs>
+    <clipPath id="dark-face"><rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" /></clipPath>
+    <linearGradient id="dark-edge" x2="0" y2="1">
       <stop stop-color="#fff" stop-opacity=".1" />
       <stop offset=".5" stop-color="#fff" stop-opacity="0" />
     </linearGradient>
-    <linearGradient id="shade" x2="0" y2="1">
+    <linearGradient id="dark-shade" x2="0" y2="1">
       <stop stop-opacity=".45" />
       <stop offset=".5" stop-opacity="0" />
     </linearGradient>
-    <radialGradient id="catch" cy=".9" r=".55">
+    <radialGradient id="dark-catch" cy=".9" r=".55">
       <stop stop-color="#fff" stop-opacity=".09" />
       <stop offset="1" stop-color="#fff" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="pool" cy=".55">
+    <radialGradient id="dark-pool" cy=".55">
       <stop stop-color="#bde6ff" stop-opacity=".147" />
       <stop offset="1" stop-color="#bde6ff" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="inner" x2="0" y2="1">
+    <linearGradient id="dark-inner" x2="0" y2="1">
       <stop stop-opacity=".6" />
       <stop offset=".4" stop-opacity="0" />
     </linearGradient>
-    <linearGradient id="rim" x2="0" y2="1">
+    <linearGradient id="dark-rim" x2="0" y2="1">
       <stop offset=".72" stop-color="#fff" stop-opacity="0" />
       <stop offset="1" stop-color="#fff" stop-opacity=".18" />
     </linearGradient>
-    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".4" /></filter>
-    <filter id="near" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.8" /></filter>
-    <filter id="far" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="5" /></filter>
-    <g id="symbol" fill="#bde6ff">
+    <filter id="dark-soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".4" /></filter>
+    <filter id="dark-near" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.8" /></filter>
+    <filter id="dark-far" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="5" /></filter>
+    <g id="dark-symbol" fill="#bde6ff">
       <path
         transform="translate(7.56 6.1208) scale(1.916667)"
         d="M3.36 .269l3.091 3.091-.941 .941-2.15-2.151-2.15 2.151-.941-.941z" />
@@ -39,17 +80,17 @@
   </defs>
   <g transform="translate(100 100) scale(29.428571)">
     <rect width="28" height="28" rx="6.72" fill="#2b333b" />
-    <rect width="28" height="28" rx="6.72" fill="url(#edge)" />
-    <g clip-path="url(#face)">
+    <rect width="28" height="28" rx="6.72" fill="url(#dark-edge)" />
+    <g clip-path="url(#dark-face)">
       <rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" fill="#13181d" />
-      <rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" fill="url(#shade)" />
-      <rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" fill="url(#catch)" />
-      <rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" fill="url(#pool)" />
-      <rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" fill="none" stroke="url(#inner)" stroke-width="1.7" filter="url(#soft)" />
-      <rect x="2.14" y="1.58" width="23.72" height="22.88" rx="5.14" fill="none" stroke="url(#rim)" stroke-width=".36" />
-      <use href="#symbol" opacity=".42" filter="url(#far)" />
-      <use href="#symbol" opacity=".42" filter="url(#near)" />
-      <use href="#symbol" />
+      <rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" fill="url(#dark-shade)" />
+      <rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" fill="url(#dark-catch)" />
+      <rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" fill="url(#dark-pool)" />
+      <rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" fill="none" stroke="url(#dark-inner)" stroke-width="1.7" filter="url(#dark-soft)" />
+      <rect x="2.14" y="1.58" width="23.72" height="22.88" rx="5.14" fill="none" stroke="url(#dark-rim)" stroke-width=".36" />
+      <use href="#dark-symbol" opacity=".42" filter="url(#dark-far)" />
+      <use href="#dark-symbol" opacity=".42" filter="url(#dark-near)" />
+      <use href="#dark-symbol" />
     </g>
   </g>
-</svg>
+</g></svg>
