@@ -28,3 +28,26 @@ for (const [i, tab] of tabs.entries()) {
     next.focus();
   });
 }
+
+// Marks the section that is being read, and on a phone keeps its name in view.
+const nav = document.querySelector("nav");
+const links = [...nav.querySelectorAll("a")];
+const sections = links.map((link) => document.querySelector(link.hash));
+let current;
+function mark() {
+  const line = innerHeight / 3;
+  let now = sections.findLastIndex((section) => section.getBoundingClientRect().top <= line);
+  // The last one can be too short to reach the line.
+  if (now >= 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) now = sections.length - 1;
+  if (now === current) return;
+  current = now;
+  for (const [i, link] of links.entries()) {
+    if (i === now) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  }
+  const link = links[Math.max(now, 0)];
+  nav.scrollTo({ left: link.offsetLeft - nav.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2 });
+}
+addEventListener("scroll", mark, { passive: true });
+addEventListener("resize", mark);
+mark();

@@ -90,6 +90,16 @@
 /* The line around what the keyboard is on: thin, in the color of the app, with a soft glow. */
 :root,
 [class*="app-"] {
+  /* The color of the app comes in from the bottom right. It ends at half in light and at three
+     quarters in dark: a stop can't change with the mode, but the color between them can. Never more
+     than 10%, small gray text in light has just enough contrast on that. DESIGN.md, "Behind the content". */
+  --behind: linear-gradient(
+      to top left,
+      color-mix(in srgb, var(--accent, transparent) 10%, transparent),
+      light-dark(transparent, color-mix(in srgb, var(--accent, transparent) 3.3333%, transparent)) 50%,
+      transparent 75%
+    )
+    var(--surface);
   /* What is on has the same color in every app: charcoal on light, silver on dark, darker at the top like a groove. */
   --control-on: linear-gradient(light-dark(#1f252b, #a4aeb8), light-dark(#4a5560, #e2e8ee) 75%);
   --control-edge: light-dark(#12161a, #0b0e11);
@@ -434,8 +444,10 @@
   margin: 0;
 }
 html {
+  /* The bar that stays at the top. Nothing that is jumped to may be behind it. */
+  --bar: 64px;
   scroll-behavior: smooth;
-  scroll-padding-top: 24px;
+  scroll-padding-top: var(--bar);
   -webkit-text-size-adjust: 100%;
 }
 body {
@@ -443,7 +455,6 @@ body {
   color: var(--ink);
   background: var(--ground);
 }
-header,
 section,
 footer {
   max-width: 1280px;
@@ -519,10 +530,16 @@ a {
 }
 
 header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   gap: 28px;
   align-items: center;
-  padding-block: 20px;
+  height: var(--bar);
+  padding-inline: max(80px, calc(50% - 560px));
+  background: var(--ground);
+  border-bottom: 1px solid var(--line);
 }
 .logo {
   display: flex;
@@ -546,6 +563,7 @@ nav {
   gap: 28px;
 }
 nav a {
+  white-space: nowrap;
   font-size: 15px;
   font-weight: 500;
   color: var(--text-secondary);
@@ -555,9 +573,16 @@ nav a:hover {
   color: var(--ink);
   text-decoration: underline;
 }
+nav a[aria-current] {
+  color: var(--keep-ink);
+  text-decoration: underline 2px;
+  text-underline-offset: 6px;
+}
 
 section {
   padding-top: 120px;
+  /* Its own space above is enough. */
+  scroll-margin-top: calc(var(--bar) * -1);
 }
 section > .intro {
   margin-top: 12px;
@@ -658,11 +683,61 @@ section > .intro {
   margin-top: 3px;
   color: var(--keep-ink);
 }
+.gains {
+  gap: 44px 48px;
+}
+.gains + .every {
+  margin-top: 64px;
+}
+.every + .questions {
+  margin-top: 20px;
+}
+.gains h3 {
+  margin-top: 14px;
+}
+.gains p {
+  margin-top: 6px;
+  color: var(--text-secondary);
+}
+.questions h4 {
+  font-size: 17px;
+  font-weight: 700;
+}
 .three .flask {
   color: var(--warn);
 }
 .three .dashed {
   color: var(--text-muted);
+}
+
+.swaps {
+  width: 100%;
+  margin: 36px 0 14px;
+  text-align: left;
+  border-collapse: collapse;
+}
+.swaps :is(th, td) {
+  padding: 12px 24px 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.swaps thead th {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.swaps tbody th span {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-weight: 700;
+}
+@media (min-width: 701px) {
+  .swaps td::first-letter {
+    text-transform: uppercase;
+  }
+}
+.swaps td + td {
+  color: var(--text-secondary);
 }
 
 .systems {
@@ -801,6 +876,15 @@ footer p {
   gap: 24px;
   font-size: 15px;
 }
+footer .credit {
+  display: block;
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+footer .credit a {
+  color: inherit;
+}
 
 @media (max-width: 1180px) {
   header,
@@ -860,11 +944,39 @@ footer p {
   footer {
     padding-inline: 20px;
   }
+  /* The name scrolls away, and only a thin row with the sections stays. */
+  html {
+    --bar: 46px;
+  }
   header {
-    padding-block: 14px;
+    top: -56px;
+    flex-wrap: wrap;
+    gap: 0;
+    height: auto;
+  }
+  header .logo,
+  header .chip {
+    margin-block: 14px;
+  }
+  header .logo {
+    height: 28px;
   }
   nav {
-    display: none;
+    flex: 0 0 calc(100% + 40px);
+    order: 1;
+    gap: 22px;
+    height: var(--bar);
+    padding-inline: 20px;
+    margin-inline: -20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+  }
+  nav a:focus-visible {
+    outline-offset: -4px;
   }
   h1 {
     font-size: 40px;
@@ -908,6 +1020,28 @@ footer p {
   .three,
   .systems {
     margin-top: 24px;
+  }
+  /* A row becomes the app with two lines beside it. */
+  .swaps thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .swaps :is(tbody, tr, th, td) {
+    display: block;
+  }
+  .swaps tr {
+    padding-block: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .swaps :is(th, td) {
+    padding: 0;
+    border: 0;
+  }
+  .swaps td {
+    padding-left: 46px;
+  }
+  .swaps td:first-of-type::before {
+    content: "Similar to ";
   }
   .three {
     gap: 36px;
