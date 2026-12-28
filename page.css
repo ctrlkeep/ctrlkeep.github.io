@@ -77,6 +77,15 @@
   --shadow-overlay: light-dark(#13181d33, #00000073);
 }
 
+/* Chosen in the preferences. As rules and not as a style on the page: for older
+   systems the build turns `light-dark()` into something that only rules can switch. */
+[data-look="dark"] {
+  color-scheme: dark;
+}
+[data-look="light"] {
+  color-scheme: light;
+}
+
 
 /* The line around what the keyboard is on: thin, in the color of the app, with a soft glow. */
 :root,
@@ -115,6 +124,10 @@
   :root {
     --glass: light-dark(#ffffff, #13181d);
   }
+}
+/* The web view of Linux often can't blur what is behind, so nothing shows through. */
+.solid {
+  --glass: light-dark(#ffffff, #13181d);
 }
 
 .app-keep {
@@ -371,6 +384,11 @@
   }
   .key .symbol {
     filter: drop-shadow(0 0 2.8px var(--light)) drop-shadow(0 0 5px var(--light)) drop-shadow(0 1px 1px var(--lift));
+  }
+  /* With several of these, the web view of Android 16 draws parts of the page in the wrong places. */
+  .plain .symbol,
+  .plain .inner {
+    filter: none;
   }
   /* The open app stays down, with a steady glow. */
   [aria-selected="true"] .key {
