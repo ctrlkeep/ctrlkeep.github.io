@@ -547,6 +547,10 @@ header {
   align-items: center;
   text-decoration: none;
 }
+/* CtrlKeep's own icon is the dark one all the time. The apps' keys follow the theme. */
+.logo .key {
+  color-scheme: dark;
+}
 header .logo {
   margin-right: auto;
 }
