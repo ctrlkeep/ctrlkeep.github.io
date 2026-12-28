@@ -1,0 +1,55 @@
+<!-- The CtrlKeep key, as on the Brand page of apps.pen. After a change, from apps/base:
+     pnpm tauri icon src-tauri/icons/icon.svg -o /tmp/icons, then copy the five files listed in tauri.conf.json. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="face"><rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" /></clipPath>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".1" />
+      <stop offset=".5" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-opacity=".45" />
+      <stop offset=".5" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="catch" cy=".9" r=".55">
+      <stop stop-color="#fff" stop-opacity=".09" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="pool" cy=".55">
+      <stop stop-color="#bde6ff" stop-opacity=".147" />
+      <stop offset="1" stop-color="#bde6ff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="inner" x2="0" y2="1">
+      <stop stop-opacity=".6" />
+      <stop offset=".4" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop offset=".72" stop-color="#fff" stop-opacity="0" />
+      <stop offset="1" stop-color="#fff" stop-opacity=".18" />
+    </linearGradient>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".4" /></filter>
+    <filter id="near" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.8" /></filter>
+    <filter id="far" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="5" /></filter>
+    <g id="symbol" fill="#bde6ff">
+      <path
+        transform="translate(7.56 6.1208) scale(1.916667)"
+        d="M3.36 .269l3.091 3.091-.941 .941-2.15-2.151-2.15 2.151-.941-.941z" />
+      <circle cx="14" cy="18.0992" r="1.82" />
+    </g>
+  </defs>
+  <g transform="translate(100 100) scale(29.428571)">
+    <rect width="28" height="28" rx="6.72" fill="#2b333b" />
+    <rect width="28" height="28" rx="6.72" fill="url(#edge)" />
+    <g clip-path="url(#face)">
+      <rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" fill="#13181d" />
+      <rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" fill="url(#shade)" />
+      <rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" fill="url(#catch)" />
+      <rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" fill="url(#pool)" />
+      <rect x="1.96" y="1.4" width="24.08" height="23.24" rx="5.32" fill="none" stroke="url(#inner)" stroke-width="1.7" filter="url(#soft)" />
+      <rect x="2.14" y="1.58" width="23.72" height="22.88" rx="5.14" fill="none" stroke="url(#rim)" stroke-width=".36" />
+      <use href="#symbol" opacity=".42" filter="url(#far)" />
+      <use href="#symbol" opacity=".42" filter="url(#near)" />
+      <use href="#symbol" />
+    </g>
+  </g>
+</svg>
