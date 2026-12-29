@@ -1,0 +1,187 @@
+/* The page behind an invitation link. It comes after page.css. */
+[hidden] {
+  display: none !important;
+}
+body {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 48px 24px;
+}
+main {
+  width: 100%;
+  max-width: 880px;
+  margin: auto;
+  text-align: center;
+}
+.logo {
+  justify-content: center;
+}
+h1 {
+  margin-top: 24px;
+  font-size: 44px;
+}
+h2 {
+  font-size: 21px;
+  line-height: 1.25;
+}
+.button {
+  font-family: inherit;
+}
+.intro {
+  max-width: 640px;
+  margin: 20px auto 0;
+  text-wrap: pretty;
+}
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 36px;
+}
+.cards > li {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.cards .top {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 8px 12px;
+  align-items: center;
+  text-align: left;
+}
+.cards .top p {
+  grid-column: 1 / -1;
+  min-height: 3em;
+  color: var(--text-secondary);
+}
+.number {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  font-weight: 600;
+  color: var(--keep-ink);
+  background: var(--keep-soft);
+  border-radius: 50%;
+}
+.cards .button {
+  width: 100%;
+  height: 48px;
+}
+.cards .faint {
+  font-size: 14px;
+}
+.cards .faint a {
+  white-space: nowrap;
+}
+details {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+summary {
+  width: fit-content;
+  margin-inline: auto;
+  cursor: pointer;
+}
+summary:focus-visible {
+  outline: var(--focus-line);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+details p {
+  margin-block: 8px 12px;
+}
+[role="status"]:empty {
+  display: none;
+}
+.secret {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 20px;
+  margin-top: 20px;
+  font-size: 15px;
+  text-align: left;
+  background: var(--keep-soft);
+  border-radius: 16px;
+}
+.secret .icon {
+  color: var(--keep-ink);
+}
+.unknown {
+  margin-top: 28px;
+}
+.languages {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 28px;
+}
+.languages button {
+  padding: 8px 14px;
+  font: 500 14px var(--font-body);
+  color: var(--text-secondary);
+  cursor: pointer;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+.languages button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--line);
+}
+.languages button:focus-visible {
+  border-radius: 999px;
+}
+
+/* What the system doesn't need. Without the script, this is the page for a computer with all downloads. */
+html[data-link="broken"] .invited,
+html:not([data-link="broken"]) .broken,
+html:not([data-link]) .languages,
+html[data-system="phone"] .desk,
+html:not([data-system="phone"]) .hand,
+html:not([data-system="mac"]) [data-for="mac"],
+html:not([data-system="windows"]) [data-for="windows"],
+html:not([data-system="linux"]) [data-for="linux"],
+html:is([data-system="mac"], [data-system="windows"], [data-system="linux"]) .any {
+  display: none;
+}
+.broken .button {
+  margin-top: 28px;
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 28px 20px;
+  }
+  main {
+    margin-top: 0;
+    text-align: left;
+  }
+  .logo {
+    justify-content: start;
+  }
+  h1 {
+    font-size: 32px;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .cards .top p {
+    min-height: 0;
+  }
+  .cards > li {
+    padding: 20px;
+  }
+  :is(.cards .faint, details, .unknown) {
+    text-align: center;
+  }
+}

@@ -108,11 +108,11 @@ const seen = new IntersectionObserver(
   { rootMargin: "0px 0px -8% 0px" },
 );
 for (const e of document.querySelectorAll(
-  "section:not(.opening) > :is(h2, h3, p, .systems), .three > div, .questions > div, .plans tbody tr, .steps > li, .four > div, .day > li",
+  "section:not(.opening) > :is(h2, h3, p, .systems), .three > div, .questions > div, .jobs tbody tr, .apps > li, .steps > li, .four > div, .day > li",
 )) {
   if (e.getBoundingClientRect().top < innerHeight) continue;
   // Things side by side follow each other.
-  if (e.parentElement.matches(".three, .four, .questions, .steps")) {
+  if (e.parentElement.matches(".three, .four, .questions, .steps, .apps")) {
     const row = [...e.parentElement.children].filter((other) => other.offsetTop === e.offsetTop);
     e.style.setProperty("--n", row.indexOf(e));
   }

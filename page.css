@@ -447,6 +447,16 @@
       transition: filter 0.12s ease-out;
     }
   }
+  /* An older Mac cannot mix colors, so nothing glows there. */
+  @supports not (color: color-mix(in srgb, red, red)) {
+    .key {
+      --light: transparent;
+    }
+    button:hover svg,
+    button:not(:disabled):active .key {
+      --glyph: var(--key-glyph);
+    }
+  }
 
 /* The page itself. What comes before this is the app's own look, put here by build.mjs. */
 * {
@@ -778,58 +788,6 @@ section > .intro {
   color: var(--text-muted);
 }
 
-.plans {
-  width: 100%;
-  margin: 36px 0 14px;
-  text-align: left;
-  border-collapse: collapse;
-}
-.plans :is(th, td) {
-  padding: 16px 28px 16px 0;
-  vertical-align: top;
-  border-bottom: 1px solid var(--line);
-}
-.plans thead th {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-.plans tbody th {
-  width: 150px;
-}
-.plans .like {
-  width: 190px;
-  padding-right: 0;
-}
-.plans .later {
-  width: 34%;
-}
-.plans th span {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  font-weight: 700;
-}
-.plans td span {
-  display: flex;
-  gap: 12px;
-}
-.plans td .icon {
-  margin-top: 3px;
-  color: var(--keep-ink);
-}
-.plans .later .icon {
-  color: var(--text-muted);
-}
-.plans :is(.later, .like) {
-  color: var(--text-secondary);
-}
-@media (min-width: 701px) {
-  .plans .like::first-letter {
-    text-transform: uppercase;
-  }
-}
-
 .systems {
   margin-top: 36px;
   background: var(--surface);
@@ -1132,13 +1090,13 @@ section > .intro {
   max-width: 860px;
   margin-top: 14px;
 }
-#open .every {
+#install .every {
   margin: 56px 0 8px;
 }
-#open h2 + .every {
+#install h2 + .every {
   margin-top: 36px;
 }
-#open .steps {
+#install .steps {
   margin-block: 24px;
 }
 /* One or the other, not one after the other. */
@@ -1383,43 +1341,6 @@ footer .credit a {
   .systems {
     margin-top: 24px;
   }
-  /* A row becomes the app with three lines below it. */
-  .plans thead {
-    position: absolute;
-    clip-path: inset(50%);
-  }
-  .plans :is(tbody, tr, th, td) {
-    display: block;
-  }
-  .plans tr {
-    padding-block: 18px;
-    border-bottom: 1px solid var(--line);
-  }
-  .plans tr :is(th, td, .later, .like) {
-    width: auto;
-    padding: 0;
-    border: 0;
-  }
-  .plans tr td:is(.today, .later, .like) {
-    padding: 8px 0 0 46px;
-  }
-  .plans td span {
-    display: block;
-  }
-  .plans td .icon {
-    float: left;
-    margin-left: -32px;
-  }
-  .plans .later span::before {
-    font-weight: 600;
-    content: "Planned: ";
-  }
-  .plans .like {
-    font-size: 15px;
-  }
-  .plans .like::before {
-    content: "Similar to ";
-  }
   .three {
     gap: 36px;
   }
@@ -1517,5 +1438,116 @@ footer .credit a {
       opacity: 0;
       transform: translateY(12px);
     }
+  }
+}
+
+/* what-it-can-do.html and setting-up.html */
+.close {
+  padding-top: 56px;
+}
+.apps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px 56px;
+  margin-bottom: 40px;
+}
+.apps > li {
+  /* What is jumped to stays below the bar. */
+  scroll-margin-top: 24px;
+}
+.apps h2 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 22px;
+  font-size: 26px;
+}
+.apps > li > p {
+  margin-top: 10px;
+  color: var(--text-secondary);
+}
+.apps ul {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.apps ul li {
+  display: flex;
+  gap: 12px;
+}
+.apps ul .icon {
+  margin-top: 3px;
+  color: var(--keep-ink);
+}
+.apps :is(.not, .later) {
+  color: var(--text-secondary);
+}
+.apps :is(.not, .later) .icon {
+  color: var(--text-muted);
+}
+.apps > li > .faint {
+  color: var(--text-muted);
+}
+.each :is(th, td) {
+  width: 21%;
+}
+.each th:first-child {
+  width: 37%;
+}
+.each tbody td:nth-child(2) {
+  color: inherit;
+}
+.each td div {
+  display: flex;
+  gap: 10px;
+}
+.each td .icon {
+  margin-top: 3px;
+  color: var(--keep-ink);
+}
+.each .no.no,
+.each .no .icon {
+  color: var(--text-muted);
+}
+.buttons.end {
+  margin-top: 48px;
+}
+.trust h2 {
+  font-size: 20px;
+}
+.steps.third {
+  grid-template-columns: repeat(3, 1fr);
+}
+.aside {
+  max-width: 860px;
+  padding: 20px 24px;
+  background: var(--surface);
+  border-radius: 16px;
+}
+.aside p {
+  margin-top: 6px;
+  color: var(--text-secondary);
+}
+@media (max-width: 960px) {
+  .apps {
+    gap: 56px 32px;
+  }
+}
+@media (max-width: 700px) {
+  .close {
+    padding-top: 36px;
+  }
+  .apps,
+  .steps.third {
+    grid-template-columns: 1fr;
+  }
+  .each tr :is(th, td, :first-child) {
+    width: auto;
+  }
+  .each td div {
+    display: inline;
+  }
+  .each td .icon {
+    display: none;
   }
 }
