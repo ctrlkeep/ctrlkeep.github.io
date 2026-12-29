@@ -924,6 +924,157 @@ section > .intro {
   color: var(--text-muted);
 }
 
+.more {
+  margin-top: 44px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* no-cloud.html: one made-up home. */
+.story {
+  padding-top: 72px;
+}
+.story h1 {
+  max-width: 760px;
+}
+.story .intro {
+  margin-top: 24px;
+}
+.four {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-top: 36px;
+}
+.four .icon {
+  color: var(--keep-ink);
+}
+.four h3 {
+  margin-top: 10px;
+}
+.four p,
+.planned {
+  margin-top: 6px;
+  color: var(--text-secondary);
+}
+.planned {
+  margin-top: 32px;
+}
+.planned .chip {
+  display: inline-block;
+  margin-right: 6px;
+}
+.picture {
+  max-width: 920px;
+  margin: 56px auto 0;
+}
+/* The lower part of that window is empty. */
+@media (min-width: 701px) {
+  .picture .window {
+    aspect-ratio: 1920 / 830;
+  }
+}
+.picture figcaption {
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--text-muted);
+  text-align: center;
+}
+.day {
+  display: grid;
+  gap: 28px;
+  margin-top: 28px;
+}
+.day li {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) 1fr;
+  gap: 28px 56px;
+  align-items: center;
+  padding: 28px 32px;
+  background: var(--surface);
+  border-radius: 16px;
+}
+.day p {
+  margin-top: 8px;
+  color: var(--text-secondary);
+}
+.day .time {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--keep-ink);
+}
+.day .where {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.day .where .icon {
+  margin-top: 4px;
+  color: var(--keep-ink);
+}
+.scene {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene .house {
+  stroke: var(--line);
+  fill: var(--ground);
+}
+.scene .on {
+  stroke: var(--ink);
+}
+.scene .off {
+  stroke: var(--text-muted);
+  opacity: 0.4;
+}
+.scene .links {
+  stroke: var(--keep-ink);
+  stroke-dasharray: 1 7;
+}
+.scene .card {
+  stroke: var(--ground);
+  stroke-width: 2;
+}
+.scene .card rect {
+  fill: var(--keep-ink);
+  stroke: none;
+}
+.scene .names {
+  font: 500 12px var(--font-body);
+  text-anchor: middle;
+  fill: var(--text-secondary);
+}
+.jobs {
+  width: 100%;
+  margin: 36px 0;
+  text-align: left;
+  border-collapse: collapse;
+}
+.jobs :is(th, td) {
+  width: 33%;
+  padding: 16px 28px 16px 0;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.jobs thead th {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.jobs td:nth-child(2) {
+  color: var(--text-secondary);
+}
+#state .buttons {
+  margin-top: 28px;
+}
+
 .steps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1097,6 +1248,52 @@ footer .credit a {
   .keys {
     grid-template-columns: repeat(6, 1fr);
     gap: 14px 0;
+  }
+}
+@media (max-width: 960px) {
+  .four {
+    grid-template-columns: 1fr 1fr;
+  }
+  .day li {
+    grid-template-columns: 1fr;
+  }
+  .scene {
+    max-width: 440px;
+  }
+}
+@media (max-width: 700px) {
+  .day li {
+    gap: 18px;
+    padding: 18px;
+  }
+  .jobs thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .jobs :is(tbody, tr, th, td) {
+    display: block;
+    width: auto;
+  }
+  .jobs tr {
+    padding-block: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .jobs tr :is(th, td) {
+    padding: 0;
+    border: 0;
+  }
+  .jobs td {
+    margin-top: 6px;
+  }
+  .jobs td::before {
+    font-weight: 600;
+    content: attr(data-who);
+  }
+}
+@media (max-width: 480px) {
+  .four {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 }
 @media (max-width: 700px) {

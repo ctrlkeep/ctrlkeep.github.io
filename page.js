@@ -1,7 +1,7 @@
 // A key shows its app. Without this script the page shows Journal and everything else works.
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 const panel = document.getElementById("app");
-const box = panel.querySelector(".window");
+const box = panel?.querySelector(".window");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const curve = "cubic-bezier(0.2, 0, 0, 1)";
 
@@ -70,7 +70,7 @@ for (const [i, tab] of tabs.entries()) {
 
 // Marks the section that is being read, and on a phone keeps its name in view.
 const nav = document.querySelector("nav");
-const links = [...nav.querySelectorAll("a")];
+const links = [...nav.querySelectorAll('a[href^="#"]')];
 const sections = links.map((link) => document.querySelector(link.hash));
 let current;
 function mark() {
@@ -108,11 +108,11 @@ const seen = new IntersectionObserver(
   { rootMargin: "0px 0px -8% 0px" },
 );
 for (const e of document.querySelectorAll(
-  "section:not(.opening) > :is(h2, h3, p, .systems), .three > div, .questions > div, .plans tbody tr, .steps > li",
+  "section:not(.opening) > :is(h2, h3, p, .systems), .three > div, .questions > div, .plans tbody tr, .steps > li, .four > div, .day > li",
 )) {
   if (e.getBoundingClientRect().top < innerHeight) continue;
   // Things side by side follow each other.
-  if (e.parentElement.matches(".three, .questions, .steps")) {
+  if (e.parentElement.matches(".three, .four, .questions, .steps")) {
     const row = [...e.parentElement.children].filter((other) => other.offsetTop === e.offsetTop);
     e.style.setProperty("--n", row.indexOf(e));
   }
@@ -144,7 +144,7 @@ function travel() {
     card.animate({ opacity: [0, 1] }, { duration: 120, delay: later + 500, fill: "backwards" });
   }
 }
-if (!still.matches && between.getBoundingClientRect().top > innerHeight) {
+if (between && !still.matches && between.getBoundingClientRect().top > innerHeight) {
   between.classList.add("empty");
   new IntersectionObserver(
     ([{ isIntersecting }], watch) => {
